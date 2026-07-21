@@ -1,0 +1,16 @@
+# Ansible
+*.retry
+
+# Python
+__pycache__/
+*.pyc
+
+# Vim
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

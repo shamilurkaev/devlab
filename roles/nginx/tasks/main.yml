@@ -1,0 +1,36 @@
+---
+- name: Create nginx directory
+  ansible.builtin.file:
+    path: /opt/nginx/html
+    state: directory
+    mode: "0755"
+    recurse: true
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/nginx/docker-compose.yml
+    mode: "0644"
+
+- name: Copy nginx.conf
+  ansible.builtin.copy:
+    src: nginx.conf
+    dest: /opt/nginx/nginx.conf
+    mode: "0644"
+
+- name: Copy index.html
+  ansible.builtin.copy:
+    src: index.html
+    dest: /opt/nginx/html/index.html
+    mode: "0644"
+
+- name: Stop existing containers
+  ansible.builtin.command:
+    cmd: docker compose down
+    chdir: /opt/nginx
+  ignore_errors: true
+
+- name: Start nginx
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: /opt/nginx

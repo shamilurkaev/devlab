@@ -1,0 +1,26 @@
+---
+- name: Install OpenSSL
+  ansible.builtin.dnf:
+    name: openssl
+    state: present
+
+- name: Create certificates directory
+  ansible.builtin.file:
+    path: /opt/nginx/certs
+    state: directory
+    mode: '0755'
+
+- name: Generate private key
+  ansible.builtin.command:
+    cmd: openssl genrsa -out /opt/nginx/certs/server.key 2048
+    creates: /opt/nginx/certs/server.key
+
+- name: Generate self-signed certificate
+  ansible.builtin.command:
+    cmd: >
+      openssl req -new -x509
+      -key /opt/nginx/certs/server.key
+      -out /opt/nginx/certs/server.crt
+      -days 3650
+      -subj "/C=AZ/ST=Baku/L=Baku/O=DevOpsLab/CN=192.168.10.12"
+    creates: /opt/nginx/certs/server.crt

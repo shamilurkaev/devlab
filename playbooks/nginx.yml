@@ -1,0 +1,7 @@
+---
+- name: Deploy Nginx
+  hosts: proxy_servers
+  become: true
+
+  roles:
+    - nginx

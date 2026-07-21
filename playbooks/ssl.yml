@@ -1,0 +1,7 @@
+---
+- name: Configure SSL
+  hosts: proxy_servers
+  become: true
+
+  roles:
+    - ssl

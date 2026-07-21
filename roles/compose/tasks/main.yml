@@ -1,0 +1,14 @@
+---
+- name: Install Docker Compose plugin
+  ansible.builtin.dnf:
+    name: docker-compose-plugin
+    state: present
+
+- name: Verify Docker Compose
+  ansible.builtin.command: docker compose version
+  register: compose_version
+  changed_when: false
+
+- name: Show Docker Compose version
+  ansible.builtin.debug:
+    var: compose_version.stdout

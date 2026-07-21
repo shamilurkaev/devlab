@@ -1,0 +1,16 @@
+---
+- name: Update DNF cache
+  ansible.builtin.dnf:
+    update_cache: true
+
+- name: Install common packages
+  ansible.builtin.dnf:
+    name:
+      - vim
+      - wget
+      - curl
+      - git
+      - unzip
+      - tar
+      - bash-completion
+    state: present
