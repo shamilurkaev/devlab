@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    environment:
+      - GF_SERVER_ROOT_URL=https://192.168.10.12/grafana
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+volumes:
+  grafana-data:

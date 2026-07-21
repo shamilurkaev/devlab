@@ -1,0 +1,9 @@
+---
+- name: Deploy Prometheus
+  hosts: monitoring
+  become: true
+
+  roles:
+    - docker
+    - compose
+    - prometheus

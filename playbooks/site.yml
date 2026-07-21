@@ -1,0 +1,23 @@
+---
+- name: Configure all servers
+  hosts: all
+  become: true
+
+  roles:
+    - common
+
+- name: Configure Docker hosts
+  hosts: proxy:app01:app02
+  become: true
+
+  roles:
+    - docker
+    - compose
+
+- name: Configure Nginx Reverse Proxy
+  hosts: proxy
+  become: true
+
+  roles:
+    - ssl
+    - nginx

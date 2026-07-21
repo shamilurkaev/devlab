@@ -1,0 +1,23 @@
+---
+- name: Create node_exporter directory
+  ansible.builtin.file:
+    path: /opt/node_exporter
+    state: directory
+    mode: "0755"
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/node_exporter/docker-compose.yml
+    mode: "0644"
+
+- name: Stop old container
+  ansible.builtin.command:
+    cmd: docker compose down
+    chdir: /opt/node_exporter
+  ignore_errors: true
+
+- name: Start node_exporter
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: /opt/node_exporter

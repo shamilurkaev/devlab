@@ -1,0 +1,23 @@
+---
+- name: Create Prometheus directory
+  ansible.builtin.file:
+    path: /opt/prometheus
+    state: directory
+    mode: "0755"
+
+- name: Copy docker-compose.yml
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/prometheus/docker-compose.yml
+    mode: "0644"
+
+- name: Copy prometheus.yml
+  ansible.builtin.copy:
+    src: prometheus.yml
+    dest: /opt/prometheus/prometheus.yml
+    mode: "0644"
+
+- name: Start Prometheus
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: /opt/prometheus

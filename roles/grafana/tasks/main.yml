@@ -1,0 +1,23 @@
+---
+- name: Create grafana directory
+  ansible.builtin.file:
+    path: /opt/grafana
+    state: directory
+    mode: "0755"
+
+- name: Copy docker-compose
+  ansible.builtin.copy:
+    src: docker-compose.yml
+    dest: /opt/grafana/docker-compose.yml
+    mode: "0644"
+
+- name: Stop old Grafana
+  ansible.builtin.command:
+    cmd: docker compose down
+    chdir: /opt/grafana
+  ignore_errors: true
+
+- name: Start Grafana
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: /opt/grafana

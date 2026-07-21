@@ -1,0 +1,7 @@
+---
+- name: Install Grafana
+  hosts: monitoring_servers
+  become: true
+
+  roles:
+    - grafana
